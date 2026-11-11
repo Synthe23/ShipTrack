@@ -1,12 +1,9 @@
 import express from "express";
-import dotenv from "dotenv";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 
-dotenv.config();
-connectDB();
-
 const app = express();
+
 app.use(express.json());
 app.use(cors());
 
@@ -15,14 +12,25 @@ const PORT = process.env.PORT || 4001;
 // Health check route
 app.get("/api/auth/health", (req, res) => {
   res.status(200).json({
-    service: "auth-service is running succesfully👨🏼‍💻",
+    service: "auth-service is running successfully ✅",
     status: "UP ✅",
     port: PORT,
+    statusCode: res.statusCode
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server of Auth-Service running on PORT: ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Server of Auth-Service running on ${PORT}`);
+    });
+  } catch (error) {
+    console.log("Error: ", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
 
 export default app;
