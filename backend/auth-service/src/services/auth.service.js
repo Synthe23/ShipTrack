@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import crypto from "node:crypto";
+import jwt from "jsonwebtoken";
 
 import {
   createUser,
@@ -12,7 +13,6 @@ import {
   generateRefreshToken,
 } from "../utils/generateToken.js";
 
-
 // HASH THE REFRESH TOKEN
 const hashRefreshToken = (token) => {
   return crypto.createHash("sha256").update(token).digest("hex");
@@ -21,10 +21,7 @@ const hashRefreshToken = (token) => {
 // SAVE THE REFRESH TOKEN
 const saveRefreshToken = async (userId, refreshToken) => {
   const tokenHash = hashRefreshToken(refreshToken);
-
-  const decoded = await import("jsonwebtoken").then(({ default: jwt }) =>
-    jwt.decode(refreshToken)
-  );
+  const decoded = jwt.decode(refreshToken);
 
   await createRefreshToken({
     userId,
