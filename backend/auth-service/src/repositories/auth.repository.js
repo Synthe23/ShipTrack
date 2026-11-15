@@ -47,9 +47,10 @@ export const createRefreshToken = async ({ userId, tokenHash, expiresAt }) => {
 };
 
 // FIND THE REFRESH TOKEN FROM THE HASHED TOKEN
-export const FindRefreshTokenByHash = async ({tokenHash}) => {
+export const FindRefreshTokenByHash = async ({ tokenHash }) => {
   const query = `
-  SELECT * FROM refresh_tokens 
+  SELECT *
+  FROM refresh_tokens 
   WHERE token_hash = $1
   AND revoked_at IS NULL 
   AND expires_at > NOW();
@@ -57,17 +58,31 @@ export const FindRefreshTokenByHash = async ({tokenHash}) => {
 
   const result = await pool.query(query, [tokenHash]);
   return result.rows[0];
-}
+};
 
 // REVOKE THE REFRESH TOKEN
-export const revokeRefreshToken = async(id) => {
+export const revokeRefreshToken = async (id) => {
   const query = `
   UPDATE refresh_token
   SET revoked_at = NOW()
-  WHERE user_id = $1 
+  WHERE id = $1 
   AND revoked_at IS NULL
+  RETURNING id;
   `;
 
   const result = await pool.query(query, [userId]);
   return result.rowCount;
-}
+};
+
+// REVOKE ALL THE REFRESH TOKENS
+export const revokeAllRefreshTokens = async (userId) => {
+  const query = `
+  UPDATE refresh_tokens
+  SET revoked_at = NOW()
+  WHERE user_id = $1 
+  AND revoked_at IS NULL;
+  `;
+
+  const result = await pool.query(query, [userId]);
+  return result.rowCount;
+};
