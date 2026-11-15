@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
+import router from "./routes/auth.routes.js";
 
 const app = express();
 
@@ -15,9 +16,12 @@ app.get("/api/auth/health", (req, res) => {
     service: "auth-service is running successfully ✅",
     status: "UP ✅",
     port: PORT,
-    statusCode: res.statusCode
+    statusCode: res.statusCode,
   });
 });
+
+// Auth Routes
+app.use("/api/auth", router);
 
 const startServer = async () => {
   try {

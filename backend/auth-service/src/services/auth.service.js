@@ -9,7 +9,7 @@ import {
 } from "../repositories/auth.repository.js";
 
 import {
-  generateAccessToken,
+  generateAccesToken,
   generateRefreshToken,
 } from "../utils/generateToken.js";
 
@@ -49,7 +49,7 @@ export const registerUser = async ({ name, email, password }) => {
       passwordHash,
     });
 
-    const accessToken = generateAccessToken(user);
+    const accessToken = generateAccesToken(user);
     const refreshToken = generateRefreshToken(user);
     await saveRefreshToken(user.id, refreshToken);
     return {
@@ -86,7 +86,7 @@ export const loginUser = async ({ email, password }) => {
     throw error;
   }
 
-  const accessToken = generateAccessToken(user);
+  const accessToken = generateAccesToken(user);
   const refreshToken = generateRefreshToken(user);
 
   await saveRefreshToken(user.id, refreshToken);
