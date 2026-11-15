@@ -58,3 +58,16 @@ export const FindRefreshTokenByHash = async ({tokenHash}) => {
   const result = await pool.query(query, [tokenHash]);
   return result.rows[0];
 }
+
+// REVOKE THE REFRESH TOKEN
+export const revokeRefreshToken = async(id) => {
+  const query = `
+  UPDATE refresh_token
+  SET revoked_at = NOW()
+  WHERE user_id = $1 
+  AND revoked_at IS NULL
+  `;
+
+  const result = await pool.query(query, [userId]);
+  return result.rowCount;
+}
