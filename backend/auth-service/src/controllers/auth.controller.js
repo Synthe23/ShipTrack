@@ -58,3 +58,53 @@ export const refreshTokenController = async (req, res) => {
     });
   }
 };
+
+// LOGOUT USER CONTROLLER
+export const logoutUser = async (req, res) => {
+  try {
+    const { refreshToken } = req.body;
+    const userId = req.user.id;
+
+    await logoutUser(userId, refreshToken);
+    return res.status(200).json({
+      success: true,
+      message: "User logged out succesfully!",
+    });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : "Internal server issue!",
+    });
+  }
+};
+
+// LOGOUT ALL CONTROLLER
+export const logoutAllController = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    const result = await logoutAllUserSessions(userId);
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged out from all devices succesfully",
+      data: result,
+    });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : "Internal server issue!",
+    });
+  }
+};
+
+// VERIFY THE TOKEN CONTROLLER
+export const verifyTokenController = async (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "Access token is valid!",
+    data: {
+      user: req.user,
+    },
+  });
+};
