@@ -1,18 +1,27 @@
-export const validate = (schema) => {
-  return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+import jwt from "jsonwebtoken";
 
-    if (!result.success) {
-      return res.status(400).json({
+export const authMiddleware = (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer")) {
+      return res.status(401).json({
         success: false,
-        message: "Validation failed",
-        errors: result.error.issues.map((issue) => ({
-          field: issue.path.join("."),
-          message: issue.message,
-        })),
+        message: "Access token missing or inavlid!",
       });
     }
-    req.body = result.data;
+    const token = authHeader.split(" ")[1];
+    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
+    req.user = {
+      id: decoded.id,
+      email: decoded.email,
+      role: decoded.role,
+    };
     next();
-  };
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired access token",
+    });
+  }
 };

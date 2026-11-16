@@ -60,7 +60,7 @@ export const refreshTokenController = async (req, res) => {
 };
 
 // LOGOUT USER CONTROLLER
-export const logoutUser = async (req, res) => {
+export const logoutUserController = async (req, res) => {
   try {
     const { refreshToken } = req.body;
     const userId = req.user.id;
