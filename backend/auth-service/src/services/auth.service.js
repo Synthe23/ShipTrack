@@ -124,7 +124,7 @@ export const refreshAccessToken = async (refreshToken) => {
     decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
   } catch {
     const error = new Error("Invalid or a expired refresh token");
-    error.sttausCode = 401;
+    error.statusCode = 401;
     throw error;
   }
 
@@ -136,7 +136,7 @@ export const refreshAccessToken = async (refreshToken) => {
 
   if (!tokenHash || storedToken.user_id !== decoded.id) {
     const error = new Error("Refresh token inavlid or expired!");
-    error.sttausCode = 404;
+    error.statusCode = 404;
     throw error;
   }
 
@@ -161,5 +161,48 @@ export const refreshAccessToken = async (refreshToken) => {
   return {
     accessToken,
     newRefreshToken,
+  };
+};
+
+// LOGOUT USER BY REVOKING THE REFRESH TOKEN
+export const logoutUser = async (userId, refreshToken) => {
+  if (!refreshToken) {
+    const error = new Error("Refresh token is required to continue!");
+    error.statusCode = 400;
+    throw error;
+  }
+  let decoded;
+  try {
+    decoded = jwt.decode(refreshToken, process.env.JWT_REFRESH_SECRET);
+  } catch {
+    const error = new Error("Invalid or expired token!");
+    error.statusCode = 401;
+    throw error;
+  }
+
+  if (decoded.id != userId) {
+    const error = new Error("Refresh token different!");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  const tokenHash = hashRefreshToken(refreshToken);
+  const storedToken = await FindRefreshTokenByHash(tokenHash);
+
+  if (!storedToken) {
+    const error = new Error("Session expired or already logged out!");
+    error.statusCode = 401;
+    throw error;
+  }
+  await revokeRefreshToken(storedToken.id);
+  return true;
+};
+
+// LOGOUT ALL THE USER's SESSIONS
+export const logoutAllUserSessions = async (userId) => {
+  const revokeSessions = await logoutAllUserSessions(userId);
+
+  return {
+    revokeSessions,
   };
 };
