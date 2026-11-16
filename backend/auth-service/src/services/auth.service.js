@@ -6,6 +6,10 @@ import {
   createUser,
   findUserByEmail,
   createRefreshToken,
+  FindRefreshTokenByHash,
+  revokeRefreshToken,
+  revokeAllRefreshTokens,
+  findUserById,
 } from "../repositories/auth.repository.js";
 
 import {
@@ -103,5 +107,59 @@ export const loginUser = async ({ email, password }) => {
     user: safeUser,
     accessToken,
     refreshToken,
+  };
+};
+
+// REFRESH ACCESS TOKEN
+export const refreshAccessToken = async (refreshToken) => {
+  // 1 - Check if refresh tokrn is received
+  if (!refreshToken) {
+    const error = new Error("Refresh token is required!");
+    error.statusCode = 400;
+    throw error;
+  }
+  let decoded;
+  // 2 - Verify the refresh token with the .env refresh token
+  try {
+    decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+  } catch {
+    const error = new Error("Invalid or a expired refresh token");
+    error.sttausCode = 401;
+    throw error;
+  }
+
+  // 3 - Hash the received token
+  const tokenHash = hashRefreshToken(refreshToken);
+
+  // 4 - Find the hashed token in DB
+  const storedToken = await FindRefreshTokenByHash(tokenHash);
+
+  if (!tokenHash || storedToken.user_id !== decoded.id) {
+    const error = new Error("Refresh token inavlid or expired!");
+    error.sttausCode = 404;
+    throw error;
+  }
+
+  // 5 - Find the user with the refresh token
+  const user = findUserById(decoded.id);
+  if (!user) {
+    const error = new Error("User not found!");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // 6 - If user found revoke the old refresh token
+  // Revoke old refresh token
+  await revokeRefreshToken(storedToken.id);
+
+  // 7 - Generate new token
+  const accessToken = generateAccesToken(user);
+  const newRefreshToken = generateRefreshToken(user);
+
+  await saveRefreshToken(user.id, newRefreshToken);
+
+  return {
+    accessToken,
+    newRefreshToken,
   };
 };
