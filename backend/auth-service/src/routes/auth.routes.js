@@ -43,6 +43,22 @@ router.post("/refresh", refreshTokenController);
  * API - /api/auth/logout
  * Status_code - 200
  */
-router.post("/logout");
+router.post("/logout", authMiddleware, logoutUserController);
+
+/**
+ * Method - POST
+ * Work - Logout All Sessions of the User
+ * API - /api/auth/logout-all
+ * Status_code - 200
+ */
+router.post("/logout-all", authMiddleware, logoutAllController);
+
+/**
+ * Method - GET
+ * Work - Verify Access Token of User
+ * API - /api/auth/verify
+ * Status_code - 200
+ */
+router.get("/verify", authMiddleware, verifyTokenController);
 
 export default router;

@@ -112,18 +112,19 @@ export const loginUser = async ({ email, password }) => {
 
 // REFRESH ACCESS TOKEN
 export const refreshAccessToken = async (refreshToken) => {
-  // 1 - Check if refresh tokrn is received
+  // 1 - Check if refresh token is received
   if (!refreshToken) {
     const error = new Error("Refresh token is required!");
     error.statusCode = 400;
     throw error;
   }
+
   let decoded;
-  // 2 - Verify the refresh token with the .env refresh token
+  // 2 - Verify the refresh token with .env refresh token
   try {
     decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
   } catch {
-    const error = new Error("Invalid or a expired refresh token");
+    const error = new Error("Invalid or expired refresh token");
     error.statusCode = 401;
     throw error;
   }
@@ -134,26 +135,28 @@ export const refreshAccessToken = async (refreshToken) => {
   // 4 - Find the hashed token in DB
   const storedToken = await FindRefreshTokenByHash(tokenHash);
 
-  if (!tokenHash || storedToken.user_id !== decoded.id) {
-    const error = new Error("Refresh token inavlid or expired!");
-    error.statusCode = 404;
+  const tokenUserId =
+    storedToken?.user?.id || storedToken?.userId || storedToken?.user_id;
+
+  if (!storedToken || tokenUserId !== decoded.id) {
+    const error = new Error("Refresh token invalid or expired!");
+    error.statusCode = 401;
     throw error;
   }
 
   // 5 - Find the user with the refresh token
-  const user = findUserById(decoded.id);
+  const user = await findUserById(decoded.id);
   if (!user) {
     const error = new Error("User not found!");
     error.statusCode = 404;
     throw error;
   }
 
-  // 6 - If user found revoke the old refresh token
-  // Revoke old refresh token
+  // 6 - Revoke old refresh token
   await revokeRefreshToken(storedToken.id);
 
-  // 7 - Generate new token
-  const accessToken = generateAccesToken(user);
+  // 7 - Generate new tokens
+  const accessToken = generateAccesToken(user); // Check spelling here
   const newRefreshToken = generateRefreshToken(user);
 
   await saveRefreshToken(user.id, newRefreshToken);
@@ -200,7 +203,7 @@ export const logoutUser = async (userId, refreshToken) => {
 
 // LOGOUT ALL THE USER's SESSIONS
 export const logoutAllUserSessions = async (userId) => {
-  const revokeSessions = await logoutAllUserSessions(userId);
+  const revokeSessions = await revokeAllRefreshTokens(userId);
 
   return {
     revokeSessions,

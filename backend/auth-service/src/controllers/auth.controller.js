@@ -45,13 +45,14 @@ export const loginUserController = async (req, res) => {
 export const refreshTokenController = async (req, res) => {
   try {
     const { refreshToken } = req.body;
-    const result = refreshAccessToken(refreshToken);
+    const result = await refreshAccessToken(refreshToken);
     return res.status(res.statusCode || 200).json({
       success: true,
       message: "Refresh token generated!",
       data: result,
     });
   } catch (error) {
+    console.error("REFRESH TOKEN ERROR:", error);
     return res.status(error.statusCode || 500).json({
       success: false,
       message: error.statusCode ? error.message : "Internal server issue!",
