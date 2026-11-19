@@ -1,7 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
-import config from "./config/db.js";
+import config from "./config/index.js";
 import cors from "cors";
 
 dotenv.config();
@@ -11,8 +11,8 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-const PORT = config.PORT || 4002;
-console.log("PORT number: ", config.PORT);
+const PORT = config.port || 4002;
+console.log("PORT number: ", config.port);
 
 // HEALTH route
 app.get("/api/user/health", (req, res) => {
