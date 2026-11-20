@@ -70,3 +70,15 @@ export const updateUserProfile = async (authUserId, profileData) => {
   const result = await pool.query(query, values);
   return result.rows[0];
 };
+
+// DELETE USER PROFILE
+export const deleteUserProfile = async (authUserId) => {
+  const query = `
+  DELETE FROM user_profiles
+  WHERE auth_user_id = $1
+  RETURNING id;
+  `;
+
+  const result = await pool.query(query, [authUserId]);
+  return result.rows[0];
+};
