@@ -33,4 +33,40 @@ export const updateProfileByAuthUserId = async (authUserId) => {
   return result.rows[0];
 };
 
+// UPDATE THE USER PROFILE
+export const updateUserProfile = async (authUserId, profileData) => {
+  const allowedFields = [
+    "phone",
+    "address",
+    "city",
+    "state",
+    "postal_code",
+    "country",
+  ];
 
+  const fields = Object.keys(profileData).filter((field) =>
+    allowedFields.includes(field)
+  );
+
+  if (fields.length === 0) {
+    return null;
+  }
+
+  const setClause = fields
+    .map((field, index) => `${field} = ${index + 1}`)
+    .join(", ");
+
+  const values = fields.map((field) => profileData[field]);
+
+  const query = `
+  UPDATE user_profiles
+  SET ${setClause},
+  updated_at = NOW()
+  WHERE auth_user_id = $${fields.length + 1}
+  RETURNING *
+  `;
+
+  values.push(authUserId);
+  const result = await pool.query(query, values);
+  return result.rows[0];
+};
