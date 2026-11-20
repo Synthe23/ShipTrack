@@ -29,3 +29,14 @@ export const createUserProfile = async (authUserId, profileData) => {
 
 
 // GET USER PROFILE
+export const getUserProfile = async(authUserId) => {
+    const profile = await findProfileByAuthUserId(authUserId);
+
+    if(!profile){
+        const error = new Error("User with the profile information not found!");
+        error.statusCode = 404;
+        throw error;
+    }
+    return profile;
+}
+
