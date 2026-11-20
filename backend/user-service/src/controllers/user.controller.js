@@ -6,7 +6,7 @@ import {
 } from "../services/user.service.js";
 
 // CREATE USER PROFILE
-export const createUserProfile = async (req, res) => {
+export const createUserProfileController = async (req, res) => {
   try {
     const authUserId = req.user.id;
     const profile = await createUserProfile(authUserId, req.body);
