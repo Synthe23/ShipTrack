@@ -27,16 +27,29 @@ export const createUserProfile = async (authUserId, profileData) => {
   }
 };
 
-
 // GET USER PROFILE
-export const getUserProfile = async(authUserId) => {
-    const profile = await findProfileByAuthUserId(authUserId);
+export const getUserProfile = async (authUserId) => {
+  const profile = await findProfileByAuthUserId(authUserId);
 
-    if(!profile){
-        const error = new Error("User with the profile information not found!");
-        error.statusCode = 404;
-        throw error;
-    }
-    return profile;
-}
+  if (!profile) {
+    const error = new Error("User with the profile information not found!");
+    error.statusCode = 404;
+    throw error;
+  }
+  return profile;
+};
 
+// UPDATE THE USER PROFILE INFORMATION
+export const updateUserProfile = async (authUserId, profileData) => {
+  const existingProfile = await findProfileByAuthUserId(authUserId);
+
+  if (!existingProfile) {
+    const error = new Error("User with the profile not found!");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const updatedProfile = await updateUserProfile(authUserId, profileData);
+
+  return updatedProfile;
+};
