@@ -1,0 +1,31 @@
+import {
+  createProfile,
+  findProfileByAuthUserId,
+  updateUserProfile,
+  deleteUserProfile,
+} from "../repositories/user.repository.js";
+
+// CREATE THE USER PROFILE
+export const createUserProfile = async (authUserId, profileData) => {
+  const existingProfile = await findProfileByAuthUserId(authUserId);
+
+  if (existingProfile) {
+    const error = new Error("User already present!");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  try {
+    return await createProfile(authUserId, profileData);
+  } catch (error) {
+    if ((error.statusCode = "23505")) {
+      const duplicateError = new Error("User profile already present!");
+      duplicateError.statusCode = 409;
+      throw duplicateError;
+    }
+    throw error;
+  }
+};
+
+
+// GET USER PROFILE

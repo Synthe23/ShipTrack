@@ -23,7 +23,7 @@ export const createProfile = async (authUserId, profileData) => {
 };
 
 // FIND THE USER WITH THE PROFILE INFO
-export const updateProfileByAuthUserId = async (authUserId) => {
+export const findProfileByAuthUserId = async (authUserId) => {
   const query = `
     SELECT *
     FROM user_profiles
