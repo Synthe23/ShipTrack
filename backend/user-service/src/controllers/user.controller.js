@@ -1,4 +1,3 @@
-import { get } from "node:http";
 import {
   createUserProfile,
   getUserProfile,
@@ -6,7 +5,7 @@ import {
   deleteUserProfile,
 } from "../services/user.service.js";
 
-// CREATE USER PROFILE 
+// CREATE USER PROFILE
 export const createUserProfile = async (req, res) => {
   try {
     const authUserId = req.user.id;
@@ -23,17 +22,50 @@ export const createUserProfile = async (req, res) => {
 };
 
 // GET USER PROFILE
-export const getProfileController = async(req, res) => {
-    try {
-        const authUserId = req.user.id;
-        const profile = await getUserProfile(authUserId);
+export const getProfileController = async (req, res) => {
+  try {
+    const authUserId = req.user.id;
+    const profile = await getUserProfile(authUserId);
 
-        return res.status(200).json({
-            success: true,
-            message: "User profile fetched succesfully!",
-            data: profile,
-        });
-    } catch (error) {
-        next(error);
-    }
+    return res.status(200).json({
+      success: true,
+      message: "User profile fetched succesfully!",
+      data: profile,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// UPDATE USER PROFILE
+export async function updateUserProfileController(req, res) {
+  try {
+    const authUserId = req.user.id;
+
+    const updatedProfile = await updateUserProfile(authUserId, req.body);
+
+    return res.status(201).json({
+      success: true,
+      message: "User profile updated succesfully!",
+      data: updatedProfile,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// DELETE USER PROFILE
+export const deleteUserProfileController = async (req, res) => {
+  try {
+    const authUserId = req.user.id;
+    const deletedProfile = await deleteUserProfile(authUserId);
+
+    return res.status(200).json({
+      success: true,
+      message: "User profile deleted succesfully!",
+      data: deletedProfile,
+    });
+  } catch (error) {
+    next(error);
+  }
 };
