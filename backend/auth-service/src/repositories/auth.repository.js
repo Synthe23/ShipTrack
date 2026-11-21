@@ -86,3 +86,5 @@ export const revokeAllRefreshTokens = async (userId) => {
   const result = await pool.query(query, [userId]);
   return result.rowCount;
 };
+
+

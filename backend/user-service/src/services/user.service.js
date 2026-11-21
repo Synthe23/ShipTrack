@@ -3,6 +3,7 @@ import {
   findProfileByAuthUserId,
   updateProfile,
   deleteProfile,
+  getAllProfiles
 } from "../repositories/user.repository.js";
 
 // CREATE THE USER PROFILE
@@ -65,3 +66,10 @@ export const deleteUserProfile = async (authUserId) => {
   }
   return deletedProfile;
 };
+
+// GET ALL THE PRESENT PROFILES IN THE DB
+export const getProfiles = async() => {
+  const result = await getAllProfiles();
+
+  return result;
+}

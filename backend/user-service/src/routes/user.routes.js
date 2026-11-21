@@ -4,6 +4,7 @@ import {
   getProfileController,
   updateUserProfileController,
   deleteUserProfileController,
+  getAllProfilesController
 } from "../controllers/user.controller.js";
 
 import { authMiddleware } from "../middleware/auth.middleware.js";
@@ -58,5 +59,13 @@ router.patch(
  * Status_code - 200
  */
 router.delete("/profile", deleteUserProfileController);
+
+/**
+ * Method - GET
+ * Work - GET all User Profiles
+ * API - /api/user/profiles
+ * Status_code - 200
+ */
+router.get("/profiles", getAllProfilesController);
 
 export default router;

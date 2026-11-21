@@ -3,6 +3,7 @@ import {
   getUserProfile,
   updateUserProfile,
   deleteUserProfile,
+  getProfiles,
 } from "../services/user.service.js";
 
 // CREATE USER PROFILE
@@ -71,5 +72,24 @@ export const deleteUserProfileController = async (req, res) => {
     });
   } catch (error) {
     next(error);
+  }
+};
+
+// GET ALL THE PROFILES
+export const getAllProfilesController = async (req, res) => {
+  try {
+    const result = await getProfiles();
+
+    return res.status(200).json({
+      success: true,
+      message: "All profiles received",
+      profileLength: result.length,
+      data: result,
+    });
+  } catch (error) {
+    return res.status(error.statusCode).json({
+      success: false,
+      message: error.message,
+    });
   }
 };

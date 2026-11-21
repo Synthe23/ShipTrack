@@ -82,3 +82,14 @@ export const deleteProfile = async (authUserId) => {
   const result = await pool.query(query, [authUserId]);
   return result.rows[0];
 };
+
+// GET ALL THE PROFILES
+export const getAllProfiles = async() => {
+  const query = `
+    SELECT *
+    FROM user_profiles
+    ORDER BY created_at DESC;
+  `;
+  const result = await pool.query(query);
+  return result.rows;
+}
