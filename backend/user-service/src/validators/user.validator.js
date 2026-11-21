@@ -8,7 +8,7 @@ export const createProfileSchema = z
       .trim()
       .min(7, "Phone number shall be atleast 7 chars long")
       .max(11, "Phone number shall be a max 11 chars long")
-      .regex(/^+?[0-9\s()-]+$/, "Invalid phone number!")
+      .regex(/^\+?[0-9\s()-]+$/, "Invalid phone number!")
       .optional(),
 
     address: z

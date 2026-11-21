@@ -16,7 +16,7 @@ const PORT = config.port || 4002;
 console.log("PORT number: ", config.port);
 
 // HEALTH route
-app.get("/api/user/health", (req, res) => {
+app.get("/api/users/health", (req, res) => {
   res.status(200).json({
     service: "user-service is running successfully ✅",
     status: "UP ✅",

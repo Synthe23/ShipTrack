@@ -1,8 +1,8 @@
 import {
   createProfile,
   findProfileByAuthUserId,
-  updateUserProfile,
-  deleteUserProfile,
+  updateProfile,
+  deleteProfile,
 } from "../repositories/user.repository.js";
 
 // CREATE THE USER PROFILE
@@ -49,14 +49,14 @@ export const updateUserProfile = async (authUserId, profileData) => {
     throw error;
   }
 
-  const updatedProfile = await updateUserProfile(authUserId, profileData);
+  const updatedProfile = await updateProfile(authUserId, profileData);
 
   return updatedProfile;
 };
 
 // DELETE THE USER PROFILE BY userId
 export const deleteUserProfile = async (authUserId) => {
-  const deletedProfile = await deleteUserProfile(authUserId);
+  const deletedProfile = await deleteProfile(authUserId);
 
   if (!deletedProfile) {
     const error = new Error("User profile not found!");

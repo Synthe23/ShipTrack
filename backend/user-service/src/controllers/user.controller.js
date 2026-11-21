@@ -50,7 +50,11 @@ export async function updateUserProfileController(req, res) {
       data: updatedProfile,
     });
   } catch (error) {
-    next(error);
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      status: error.statusCode || 500,
+      message: error.message,
+    });
   }
 }
 

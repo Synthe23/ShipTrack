@@ -34,7 +34,7 @@ export const findProfileByAuthUserId = async (authUserId) => {
 };
 
 // UPDATE THE USER PROFILE
-export const updateUserProfile = async (authUserId, profileData) => {
+export const updateProfile = async (authUserId, profileData) => {
   const allowedFields = [
     "phone",
     "address",
@@ -53,8 +53,8 @@ export const updateUserProfile = async (authUserId, profileData) => {
   }
 
   const setClause = fields
-    .map((field, index) => `${field} = ${index + 1}`)
-    .join(", ");
+  .map((field, index) => `${field} = $${index + 1}`)
+  .join(", ");
 
   const values = fields.map((field) => profileData[field]);
 
@@ -72,7 +72,7 @@ export const updateUserProfile = async (authUserId, profileData) => {
 };
 
 // DELETE USER PROFILE
-export const deleteUserProfile = async (authUserId) => {
+export const deleteProfile = async (authUserId) => {
   const query = `
   DELETE FROM user_profiles
   WHERE auth_user_id = $1
