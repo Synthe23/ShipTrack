@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
 import config from "./config/index.js";
 import cors from "cors";
+import router from "./routes/user.routes.js";
 
 dotenv.config();
 
@@ -23,6 +24,9 @@ app.get("/api/user/health", (req, res) => {
     statusCode: res.statusCode,
   });
 });
+
+// ROUTES
+app.use("/api/users", router);
 
 const startServer = async () => {
   try {
