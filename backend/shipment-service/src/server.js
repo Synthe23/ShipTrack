@@ -24,7 +24,7 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`Server of Shipment-Service is running on the ${PORT}🏃‍♀️`);
+      console.log(`Shipment-Service is running on the ${PORT}🏃‍♀️`);
     });
   } catch (error) {
     console.log("Error: ", error.message);
