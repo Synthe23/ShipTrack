@@ -117,3 +117,53 @@ export const deleteShipmentById = async (shipmentId, senderId) => {
 };
 
 // UPDATE SHIPMENT
+export const updateShipmentById = async (
+  shipmentId,
+  senderId,
+  shipmentData
+) => {
+  const allowed_fields = [
+    "receiver_name",
+    "receiver_phone",
+    "receiver_email",
+    "pickup_address",
+    "pickup_city",
+    "pickup_state",
+    "pickup_postal_code",
+    "pickup_country",
+    "delivery_address",
+    "delivery_city",
+    "delivery_state",
+    "delivery_postal_code",
+    "delivery_country",
+    "package_weight",
+    "package_length",
+    "package_width",
+    "package_height",
+    "shipment_type",
+  ];
+
+  const fields = Object.keys((field) => allowed_fields.includes(field));
+
+  if (fields.length === 0) {
+    return null;
+  }
+
+  const setClause = fields
+    .map((field, index) => `${field} = $${index + 1}`)
+    .join(", ");
+
+  const values = fields.map((field) => shipmentData[field]);
+  values.push(shipmentId, senderId);
+
+  const query = `
+    UPDATE shipments
+    SET ${setClause}, updated_at = NOW()
+    WHERE id = $${values.length - 1} AND sender_id = $${
+    values.length
+  } RETURNING *;
+    `;
+
+  const result = await pool.query(query, values);
+  return result.rows[0] || null;
+};
