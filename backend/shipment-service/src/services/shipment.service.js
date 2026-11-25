@@ -52,7 +52,7 @@ export const updateShipmentService = async (
   const existingShipment = await findShipmentById(shipmentId, senderId);
 
   if (!existingShipment) {
-    throw new Error(404, "Shipment with the provided ID not found!"); 
+    throw new Error(404, "Shipment with the provided ID not found!");
   }
 
   if (existingShipment.status !== "CREATED") {
@@ -68,5 +68,15 @@ export const updateShipmentService = async (
 
 // DELETE SHIPMENTS
 export const deleteShipmentsService = async (shipmentId, senderId) => {
-    
-}
+  const existingShipment = await findShipmentById(shipmentId, senderId);
+
+  if (!existingShipment) {
+    throw new Error(404, "Can't find the shipment with the given ID!");
+  }
+  if (existingShipment.status !== "CREATED") {
+    throw new Error(400, "Can't update the shipment if not in created status!");
+  }
+
+  const deletedShipment = await deleteShipmentById(shipmentId, senderId);
+  return deletedShipment;
+};
