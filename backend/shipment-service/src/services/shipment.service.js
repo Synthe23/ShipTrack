@@ -6,10 +6,16 @@ import {
   findAllShipmentsBySenderId,
 } from "../repositories/shipment.repository.js";
 
+// Helper function to create custom HTTP errors
+const createHttpError = (statusCode, message) => {
+  const error = new Error(message);
+  error.statusCode = statusCode;
+  return error;
+};
+
 // GENERATE RANDOM TRACKING NUMBER
 const generateRandomTrackingNumber = () => {
   const randomPart = Math.random().toString(36).substring(2, 10).toUpperCase();
-
   return `SHP${Date.now()}${randomPart}`;
 };
 
@@ -29,9 +35,8 @@ export const createShipmentService = async (senderId, shipmentData) => {
 // GET SHIPMENT BY ID
 export const getShipmentByIdService = async (shipmentId, senderId) => {
   const shipment = await findShipmentById(shipmentId, senderId);
-
   if (!shipment) {
-    throw new Error(404, "Shipment with the ID not found!");
+    throw createHttpError(404, "Shipment with the provided ID was not found!");
   }
   return shipment;
 };
@@ -39,7 +44,6 @@ export const getShipmentByIdService = async (shipmentId, senderId) => {
 // GET ALL CUSTOMER'S SHIPMENTS
 export const getAllShipmentsService = async (senderId) => {
   const shipments = await findAllShipmentsBySenderId(senderId);
-
   return shipments;
 };
 
@@ -50,14 +54,17 @@ export const updateShipmentService = async (
   shipmentData
 ) => {
   const existingShipment = await findShipmentById(shipmentId, senderId);
-
   if (!existingShipment) {
-    throw new Error(404, "Shipment with the provided ID not found!");
+    throw createHttpError(404, "Shipment with the provided ID was not found!");
   }
 
   if (existingShipment.status !== "CREATED") {
-    throw new Error(400, "Can't update the shipment after confirmation!");
+    throw createHttpError(
+      400,
+      "Cannot update the shipment after confirmation!"
+    );
   }
+
   const updatedShipment = await updateShipmentById(
     shipmentId,
     senderId,
@@ -69,12 +76,15 @@ export const updateShipmentService = async (
 // DELETE SHIPMENTS
 export const deleteShipmentsService = async (shipmentId, senderId) => {
   const existingShipment = await findShipmentById(shipmentId, senderId);
-
   if (!existingShipment) {
-    throw new Error(404, "Can't find the shipment with the given ID!");
+    throw createHttpError(404, "Shipment with the provided ID was not found!");
   }
+
   if (existingShipment.status !== "CREATED") {
-    throw new Error(400, "Can't update the shipment if not in created status!");
+    throw createHttpError(
+      400,
+      "Cannot delete the shipment if it is not in CREATED status!"
+    );
   }
 
   const deletedShipment = await deleteShipmentById(shipmentId, senderId);
