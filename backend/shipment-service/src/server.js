@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
+import { shipmentRouter } from "./routes/shipment.routes.js";
 
 const app = express();
 
@@ -11,6 +12,7 @@ dotenv.config();
 
 const PORT = 4003 || process.env.PORT;
 
+// HEALTH ROUTE
 app.get("/api/shipment/health", (req, res) => {
   res.status(200).json({
     service: "shipment-service is running successfully ✅",
@@ -19,6 +21,9 @@ app.get("/api/shipment/health", (req, res) => {
     statusCode: res.statusCode,
   });
 });
+
+// ROUTES
+app.use("/api/shipment", shipmentRouter);
 
 const startServer = async () => {
   try {
