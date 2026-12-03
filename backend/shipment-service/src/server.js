@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
-import { shipmentRouter } from "./routes/shipment.routes.js";
+import router from "./routes/shipment.routes.js";
 
 const app = express();
 
@@ -23,7 +23,7 @@ app.get("/api/shipment/health", (req, res) => {
 });
 
 // ROUTES
-app.use("/api/shipment", shipmentRouter);
+app.use("/api/shipment", router);
 
 const startServer = async () => {
   try {

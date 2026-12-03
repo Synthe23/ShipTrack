@@ -1,4 +1,5 @@
 import express from "express";
+import { Router } from "express";
 import {
   createShipmentController,
   getShipmentByIdController,
@@ -13,8 +14,8 @@ import {
   updateShipmentSchema,
 } from "../validators/shipment.validator.js";
 
-const shipmentRouter = express.Router();
-shipmentRouter.use(authMiddleware);
+const router = express.Router();
+router.use(authMiddleware);
 
 /**
  * Method - POST
@@ -22,7 +23,7 @@ shipmentRouter.use(authMiddleware);
  * API - /api/shipment/
  * Status_code - 201
  */
-shipmentRouter.post(
+router.post(
   "/",
   validate(createShipmentSchema),
   createShipmentController
@@ -34,7 +35,7 @@ shipmentRouter.post(
  * API - /api/shipment/
  * Status_code - 200
  */
-shipmentRouter.get("/:shipmentId", getShipmentByIdController);
+router.get("/:shipmentId", getShipmentByIdController);
 
 /**
  * Method - GET
@@ -42,7 +43,7 @@ shipmentRouter.get("/:shipmentId", getShipmentByIdController);
  * API - /api/shipment/
  * Status_code - 200
  */
-shipmentRouter.get("/", getAllShipmentsController);
+router.get("/", getAllShipmentsController);
 
 /**
  * Method - PATCH
@@ -50,7 +51,7 @@ shipmentRouter.get("/", getAllShipmentsController);
  * API - /api/shipment/
  * Status_code - 200
  */
-shipmentRouter.patch(
+router.patch(
   "/:shipmentId",
   validate(updateShipmentSchema),
   updateShipmentController
@@ -62,6 +63,6 @@ shipmentRouter.patch(
  * API - /api/shipment/
  * Status_code - 200
  */
-shipmentRouter.delete("/:shipmentId", deleteShipmentController);
+router.delete("/:shipmentId", deleteShipmentController);
 
-export default shipmentRouter;
+export default router;

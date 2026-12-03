@@ -1,4 +1,4 @@
-import {} from "../config/db.js";
+import pool from "../config/db.js";
 
 // CREATE THE SHIPMENT
 export const createShipment = async (shipmentData) => {
@@ -10,9 +10,9 @@ export const createShipment = async (shipmentData) => {
     receiver_email,
     pickup_address,
     pickup_city,
-    pickip_state,
+    pickup_state,
     pickup_postal_code,
-    pivkup_country,
+    pickup_country,
     delivery_address,
     delivery_city,
     delivery_state,
@@ -34,9 +34,9 @@ export const createShipment = async (shipmentData) => {
     receiver_email,
     pickup_address,
     pickup_city,
-    pickip_state,
+    pickup_state,
     pickup_postal_code,
-    pivkup_country,
+    pickup_country,
     delivery_address,
     delivery_city,
     delivery_state,
@@ -47,7 +47,7 @@ export const createShipment = async (shipmentData) => {
     package_width,
     package_height,
     shipment_type
-  ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $18, $19, $20)
+  ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)
    RETURNING *;
   `;
 
@@ -59,9 +59,9 @@ export const createShipment = async (shipmentData) => {
     receiver_email,
     pickup_address,
     pickup_city,
-    pickip_state,
+    pickup_state,
     pickup_postal_code,
-    pivkup_country,
+    pickup_country,
     delivery_address,
     delivery_city,
     delivery_state,
@@ -73,6 +73,7 @@ export const createShipment = async (shipmentData) => {
     package_height,
     shipment_type,
   ];
+  console.log("Values count:", values.length);
   const result = await pool.query(query, values);
   return result.rows[0];
 };
@@ -82,7 +83,7 @@ export const findShipmentById = async (shipmentId, senderId) => {
   const query = `
     SELECT *
     from shipments
-    WHERE = $1 AND sender_id = $2;
+    WHERE id = $1 AND sender_id = $2;
     `;
 
   const result = await pool.query(query, [shipmentId, senderId]);
@@ -143,7 +144,10 @@ export const updateShipmentById = async (
     "shipment_type",
   ];
 
-  const fields = Object.keys((field) => allowed_fields.includes(field));
+  // Get only the fields that are allowed to be updated
+  const fields = Object.keys(shipmentData).filter((field) =>
+    allowed_fields.includes(field)
+  );
 
   if (fields.length === 0) {
     return null;
@@ -154,16 +158,14 @@ export const updateShipmentById = async (
     .join(", ");
 
   const values = fields.map((field) => shipmentData[field]);
+
   values.push(shipmentId, senderId);
 
-  const query = `
-    UPDATE shipments
-    SET ${setClause}, updated_at = NOW()
-    WHERE id = $${values.length - 1} AND sender_id = $${
-    values.length
-  } RETURNING *;
-    `;
+  const query = `UPDATE shipments SET ${setClause}, updated_at = NOW() WHERE id = $${
+    values.length - 1
+  } AND sender_id = $${values.length} RETURNING *;`;
 
   const result = await pool.query(query, values);
+
   return result.rows[0] || null;
 };

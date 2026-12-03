@@ -1,4 +1,3 @@
-import { findShipmentById } from "../repositories/shipment.repository.js";
 import {
   createShipmentService,
   getShipmentByIdService,
@@ -14,12 +13,12 @@ export const createShipmentController = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "Shipment creation succesfull!",
-      status: statusCode,
+      message: "Shipment created successfully!",
+      status: 201,
       data: shipment,
     });
   } catch (error) {
-    return res.status(error.statuscode).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       message: error.message,
     });
@@ -36,38 +35,38 @@ export const getShipmentByIdController = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Shipment found succesfull!",
-      status: statusCode,
+      message: "Shipment found successfully!",
+      status: 200,
       data: shipment,
     });
   } catch (error) {
-    return res.status(error.statuscode).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
-// GET ALL THE SHIPMENTS
+// GET ALL SHIPMENTS
 export const getAllShipmentsController = async (req, res) => {
   try {
     const result = await getAllShipmentsService(req.user.id);
 
     return res.status(200).json({
       success: true,
-      message: "All shipments fetched succesfully!",
-      status: statusCode,
+      message: "All shipments fetched successfully!",
+      status: 200,
       data: result,
     });
   } catch (error) {
-    return res.status(error.statusCode).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
-// UPDATE SHIPMENT WITH NEW DATA
+// UPDATE SHIPMENT
 export const updateShipmentController = async (req, res) => {
   try {
     const result = await updateShipmentService(
@@ -76,33 +75,38 @@ export const updateShipmentController = async (req, res) => {
       req.body
     );
 
-    return res.status(201).json({
+    return res.status(200).json({
       success: true,
-      message: "Shipment data changed succesfully!",
-      status: statusCode,
+      message: "Shipment updated successfully!",
+      status: 200,
       data: result,
     });
   } catch (error) {
-    return res.status(error.statusCode).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
+// DELETE SHIPMENT
 export const deleteShipmentController = async (req, res) => {
   try {
     const result = await deleteShipmentsService(
-      req.params,
-      shipmentId,
+      req.params.shipmentId,
       req.user.id
     );
 
     return res.status(200).json({
       success: true,
-      message: "Shipments deleted succesfully!",
-      status: statusCode,
+      message: "Shipment deleted successfully!",
+      status: 200,
       data: result,
     });
-  } catch (error) {}
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };

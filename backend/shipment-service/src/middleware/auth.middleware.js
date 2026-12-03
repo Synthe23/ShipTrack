@@ -23,7 +23,7 @@ export const authMiddleware = (req, res, next) => {
     console.log("JWT Authentication error: ", error.message);
 
     if (error.name === "TokenExpiredError") {
-      return res.status.json({
+      return res.status(401).json({
         success: false,
         message: "Access token expired!",
       });
