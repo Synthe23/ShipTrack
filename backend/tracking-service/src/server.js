@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import router from "./routes/tracking.routes.js";
 
 const app = express();
 
@@ -22,6 +23,9 @@ app.get("/api/tracking/health", (req, res) => {
     time: Date.UTC,
   });
 });
+
+// ROUTES
+app.use("/api/tracking/", router);
 
 // START SERVER
 const startServer = async () => {
