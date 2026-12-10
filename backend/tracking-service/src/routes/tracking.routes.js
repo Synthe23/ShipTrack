@@ -46,10 +46,10 @@ router.post(
 /**
  * Method - GET
  * Work - Tracking history with shipment ID
- * API - /api/tracking/shipment/:shipmentId
+ * API - /api/tracking/:shipmentId
  * Status_code - 200
  */
-router.get("/:shipmentId", getTrackingHistoryByShipmentIdController);
+router.get("/shipment/:shipmentId", getTrackingHistoryByShipmentIdController);
 
 /**
  * Method - GET
@@ -65,6 +65,6 @@ router.get("/:trackingNumber/latest", getLatestTrackingStatusController);
  * API - /api/tracking/:trackingNumber
  * Status_code - 200
  */
-router.get(":/trackingNumber", getTrackingHistoryController);
+router.get("/:trackingNumber", getTrackingHistoryController);
 
 export default router;

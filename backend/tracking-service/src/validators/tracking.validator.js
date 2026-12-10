@@ -15,12 +15,11 @@ export const createTrackingEventSchema = z
   .object({
     shipment_id: z.string().uuid("Invalid shipment ID!"),
 
-    tracking_Number: z
+    tracking_number: z
       .string()
       .trim()
       .min(5, "Tracking number is required")
       .max(30, "Tracking number cannot exceed 30 chars!"),
-
     status: z.enum([
       "CREATED",
       "CONFIRMED",
@@ -33,15 +32,12 @@ export const createTrackingEventSchema = z
       "DELIVERY_FAILED",
       "RETURNED",
     ]),
-
     location: locationSchema.optional(),
-
     description: z
       .string()
       .trim()
-      .max(450, "Description of the item shall be in-under 450 words!")
+      .max(450, "Description must be under 450 characters!")
       .optional(),
-
     event_time: z.coerce.date().optional(),
   })
   .strict();

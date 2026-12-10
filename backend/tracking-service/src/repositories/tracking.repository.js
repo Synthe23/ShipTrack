@@ -30,11 +30,11 @@ export const findTrackingHistoryByShipmentId = async (shipmentId) => {
 
 // FIND THE LATEST TRACKING EVENT
 export const findLatestTrackingEvent = async (trackingNumber) => {
-  const trackingNumber = await Tracking.findOne({
+  const latestTrackingEvent = await Tracking.findOne({
     tracking_number: trackingNumber,
   })
     .sort({ event_time: -1 })
     .lean();
 
-  return trackingNumber;
+  return latestTrackingEvent;
 };
