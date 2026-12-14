@@ -1,4 +1,5 @@
 import './App.css'
+import AppRoutes from "./routes/AppRoutes.jsx";
 
 function App() {
   return (
@@ -6,6 +7,7 @@ function App() {
       <h1 className="text-2xl font-semibold">
         ShipFlow
       </h1>
+      <AppRoutes />
     </div>
   );
 }

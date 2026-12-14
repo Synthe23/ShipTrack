@@ -1,1 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
+
+@theme {
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-background: #adb5bd;
+  --color-sidebar: #292B29;
+  --color-surface: #F5F4EF;
+  --color-primary: #292B29;
+  --color-secondary: #85857E;
+  --color-accent: #8B9272;
+  --color-border: #D8D7D0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "IBM Plex Mono", monospace;
+  background-color: #EAE9E4;
+  color: #292B29;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #8B9272;
+  color: #F5F4EF;
+}
